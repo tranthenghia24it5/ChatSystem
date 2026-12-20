@@ -1,0 +1,148 @@
+<Window x:Class="ChatSystem.Client.Views.LoginView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Chat System" Height="680" Width="520" MinHeight="620" MinWidth="480"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="{StaticResource HoverBrush}" FontFamily="Segoe UI">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <Style x:Key="AuthTextBox" TargetType="{x:Type TextBox}">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="CaretBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                    <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AuthPasswordBox" TargetType="{x:Type PasswordBox}">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="CaretBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                    <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AuthPrimaryButton" TargetType="{x:Type Button}">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.78"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Border Width="420" Padding="34,30" Background="{StaticResource SurfaceBrush}"
+                CornerRadius="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="28" ShadowDepth="4" Opacity="0.12"/>
+            </Border.Effect>
+
+            <StackPanel>
+                <Border Width="58" Height="58" CornerRadius="29"
+                        Background="{StaticResource PrimaryLightBrush}"
+                        HorizontalAlignment="Center" Margin="0,0,0,14">
+                    <TextBlock Text="&#xE8F2;" FontFamily="{StaticResource IconFont}"
+                               FontSize="28" Foreground="{StaticResource PrimaryBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <TextBlock Text="Chat System" FontSize="28" FontWeight="Bold"
+                           Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding TitleText}" FontSize="21" FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                <TextBlock Text="{Binding SubtitleText}" FontSize="14"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           TextAlignment="Center" TextWrapping="Wrap" Margin="0,6,0,22"/>
+
+                <TextBlock Text="Tên đăng nhập" FontSize="13" FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimaryBrush}" Margin="2,0,0,7"/>
+                <TextBox Style="{StaticResource AuthTextBox}"
+                         Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <StackPanel Visibility="{Binding IsRegisterMode, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="Tên hiển thị" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}" Margin="2,16,0,7"/>
+                    <TextBox Style="{StaticResource AuthTextBox}"
+                             Text="{Binding DisplayName, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+
+                <TextBlock Text="Mật khẩu" FontSize="13" FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimaryBrush}" Margin="2,16,0,7"/>
+                <PasswordBox x:Name="PasswordBox" Style="{StaticResource AuthPasswordBox}"
+                             PasswordChanged="PasswordBox_PasswordChanged"/>
+
+                <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap"
+                           Margin="2,12,2,4" MinHeight="24" FontSize="13">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                                    <Setter Property="Foreground" Value="Crimson"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <Button Content="{Binding SubmitText}" Command="{Binding SubmitCommand}"
+                        IsDefault="True" Style="{StaticResource AuthPrimaryButton}"/>
+
+                <Button Content="{Binding ToggleText}" Command="{Binding ToggleModeCommand}"
+                        Margin="0,12,0,0" Padding="10,8" Background="Transparent"
+                        BorderThickness="0" Foreground="{StaticResource PrimaryBrush}"
+                        FontSize="14" FontWeight="SemiBold" Cursor="Hand"
+                        FocusVisualStyle="{x:Null}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

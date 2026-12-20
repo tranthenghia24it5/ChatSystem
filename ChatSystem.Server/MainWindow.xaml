@@ -1,0 +1,110 @@
+<Window x:Class="ChatSystem.Server.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ChatSystem.Server.ViewModels"
+        xmlns:views="clr-namespace:ChatSystem.Server.Views"
+        Title="Chat Server - Bảng quản trị" Height="800" Width="1320" MinWidth="1060" MinHeight="680"
+        Background="{StaticResource PageBrush}" FontFamily="Segoe UI"
+        UseLayoutRounding="True" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Moi ViewModel tuong ung 1 trang (View) -->
+        <DataTemplate DataType="{x:Type vm:DashboardVM}"><views:DashboardView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SessionsVM}"><views:SessionsView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UsersVM}"><views:UsersView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GroupsVM}"><views:GroupsView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ModerationVM}"><views:ModerationView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:BroadcastVM}"><views:BroadcastView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LogsVM}"><views:LogsView/></DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= THANH BEN TRAI ================= -->
+        <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource DividerBrush}"
+                BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Margin="20,22,20,0">
+                    <TextBlock Text="Chat Server" FontSize="22" FontWeight="Bold"
+                               Foreground="{StaticResource PrimaryBrush}"/>
+                    <TextBlock Text="Bảng điều khiển quản trị" Style="{StaticResource Muted}" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <!-- Dieu khien Server -->
+                <Border Grid.Row="1" Style="{StaticResource Card}" Margin="14,18,14,6" Padding="14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="10" Height="10" VerticalAlignment="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource ScrollThumbBrush}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                                <Setter Property="Fill" Value="{StaticResource OnlineBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding StatusText}" Margin="8,0,0,0" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Cổng" VerticalAlignment="Center" Style="{StaticResource Muted}"/>
+                            <TextBox Grid.Column="1" Margin="10,0,0,0" Style="{StaticResource AdminTextBox}"
+                                     IsEnabled="{Binding IsNotRunning}"
+                                     Text="{Binding PortText, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Content="Bắt đầu" Style="{StaticResource AdminButton}"
+                                    Command="{Binding StartCommand}"/>
+                            <Button Grid.Column="2" Content="Dừng" Style="{StaticResource DangerButton}"
+                                    Command="{Binding StopCommand}"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Dieu huong -->
+                <ListBox Grid.Row="2" Margin="0,10,0,0" ItemsSource="{Binding Pages}"
+                         SelectedItem="{Binding SelectedPage, Mode=TwoWay}"
+                         ItemContainerStyle="{StaticResource NavItemStyle}"
+                         Background="Transparent" BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource IconFont}"
+                                           FontSize="17" Width="26" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <!-- ================= NOI DUNG TRANG ================= -->
+        <ContentControl Grid.Column="1" Content="{Binding SelectedPage.Page}"/>
+    </Grid>
+</Window>

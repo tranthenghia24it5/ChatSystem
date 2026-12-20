@@ -1,0 +1,11 @@
+<UserControl x:Class="ChatSystem.Client.Controls.MessageBubble"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Margin="4"
+            Padding="12,8"
+            HorizontalAlignment="Left"
+            Background="#FFF0F0F0"
+            CornerRadius="12">
+        <TextBlock Text="Message" TextWrapping="Wrap" />
+    </Border>
+</UserControl>

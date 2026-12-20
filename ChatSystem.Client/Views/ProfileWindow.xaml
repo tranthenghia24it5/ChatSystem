@@ -1,0 +1,261 @@
+﻿<Window x:Class="ChatSystem.Client.Views.ProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:ChatSystem.Client.Controls"
+        xmlns:helpers="clr-namespace:ChatSystem.Client.Helpers"
+        Title="Trang cá nhân" Width="540" Height="780" MinWidth="460" MinHeight="560"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource SurfaceBrush}" FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="4,14,0,4"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+        </Style>
+        <!-- Nut khong khung (bao quanh anh bai viet) -->
+        <Style x:Key="PlainButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Nut cam xuc duoi bai viet -->
+        <Style x:Key="ReactionToggle" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI Emoji, Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="Transparent" BorderBrush="{StaticResource DividerBrush}"
+                                BorderThickness="1" CornerRadius="14" Padding="10,4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsMine}" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource HoverBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 1 bai viet -->
+        <DataTemplate x:Key="PostTemplate">
+            <Border Margin="0,0,0,12" Padding="14" CornerRadius="12" BorderBrush="{StaticResource DividerBrush}"
+                    BorderThickness="1">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <controls:AvatarView DataContext="{Binding Author}" Size="38" ShowOnlineDot="False"/>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Dto.AuthorName}" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock FontSize="12" Foreground="{StaticResource TextSecondaryBrush}">
+                                <Run Text="{Binding TimeText, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding VisibilityText, Mode=OneWay}"/>
+                            </TextBlock>
+                        </StackPanel>
+                        <Button Grid.Column="2" Content="Xóa" Style="{StaticResource SoftPillButton}" Padding="12,4"
+                                FontSize="12" Command="{Binding DeleteCommand}" VerticalAlignment="Top"
+                                Visibility="{Binding IsOwn, Converter={StaticResource BoolToVis}}"/>
+                    </Grid>
+
+                    <TextBlock Text="{Binding Content}" FontSize="14" TextWrapping="Wrap" Margin="0,10,0,0"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               Visibility="{Binding HasContent, Converter={StaticResource BoolToVis}}"/>
+
+                    <Button Style="{StaticResource PlainButton}" Command="{Binding OpenImageCommand}" Margin="0,10,0,0"
+                            HorizontalAlignment="Left" ToolTip="Bấm để xem ảnh"
+                            Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}">
+                        <Border CornerRadius="10" Background="{StaticResource ReceivedBubbleBrush}"
+                                Width="{Binding ImageDisplayWidth}" Height="{Binding ImageDisplayHeight}">
+                            <Image Source="{Binding Image}" Stretch="UniformToFill"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </Border>
+                    </Button>
+
+                    <ItemsControl ItemsSource="{Binding Options}" Margin="0,10,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource ReactionToggle}" Content="{Binding Label}"
+                                        Command="{Binding Command}" ToolTip="{Binding Name}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Margin="20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Trang cá nhân" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+            <StackPanel Margin="0,0,6,0">
+
+                <!-- ===== Dau trang: anh, ten, trang thai ===== -->
+                <StackPanel HorizontalAlignment="Center" Margin="0,8,0,0">
+                    <controls:AvatarView x:Name="Avatar" Size="120" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="NameText" FontSize="22" FontWeight="Bold" Margin="0,14,0,0" TextAlignment="Center"
+                               TextWrapping="Wrap" Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <TextBlock x:Name="UsernameText" FontSize="13" TextAlignment="Center"
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock x:Name="PresenceText" FontSize="12" Margin="0,2,0,0" TextAlignment="Center"
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
+
+                    <!-- Chinh minh: doi / xoa anh -->
+                    <StackPanel x:Name="AvatarButtons" Orientation="Horizontal" HorizontalAlignment="Center"
+                                Margin="0,14,0,0" Visibility="Collapsed">
+                        <Button Content="Đổi ảnh đại diện" Style="{StaticResource PrimaryPillButton}" Padding="16,8"
+                                Click="ChangeAvatar_Click"/>
+                        <Button Content="Xóa ảnh" Style="{StaticResource SoftPillButton}" Padding="16,8" Margin="8,0,0,0"
+                                Click="RemoveAvatar_Click"/>
+                    </StackPanel>
+
+                    <!-- Nguoi khac (la ban be): nhan tin / goi -->
+                    <StackPanel x:Name="PeerActions" Orientation="Horizontal" HorizontalAlignment="Center"
+                                Margin="0,14,0,0" Visibility="Collapsed">
+                        <Button Content="Nhắn tin" Style="{StaticResource PrimaryPillButton}" Padding="18,8"
+                                Click="Message_Click"/>
+                        <Button Content="Gọi thoại" Style="{StaticResource SoftPillButton}" Padding="16,8" Margin="8,0,0,0"
+                                Click="VoiceCall_Click"/>
+                        <Button Content="Gọi video" Style="{StaticResource SoftPillButton}" Padding="16,8" Margin="8,0,0,0"
+                                Click="VideoCall_Click"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- ===== Xem ho so (nguoi khac) ===== -->
+                <Border x:Name="ViewCard" Margin="0,22,0,0" Padding="16,6" CornerRadius="12"
+                        Background="{StaticResource ReceivedBubbleBrush}" Visibility="Collapsed">
+                    <StackPanel x:Name="ViewRows"/>
+                </Border>
+
+                <!-- ===== Sua ho so (chinh minh) ===== -->
+                <StackPanel x:Name="EditPanel" Margin="0,16,0,0" Visibility="Collapsed">
+                    <TextBlock Text="Tên hiển thị" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="NameBox" Style="{StaticResource PillTextBox}" MaxLength="50"
+                             helpers:TextBoxHelper.Hint="Tên hiển thị"/>
+
+                    <TextBlock Text="Giới thiệu" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="BioBox" Style="{StaticResource PillTextBox}" MaxLength="150"
+                             helpers:TextBoxHelper.Hint="Vài dòng về bạn"/>
+
+                    <TextBlock Text="Giới tính" Style="{StaticResource FieldLabel}"/>
+                    <ComboBox x:Name="GenderBox" Height="38" FontSize="14" VerticalContentAlignment="Center">
+                        <ComboBoxItem Content="Chưa cho biết"/>
+                        <ComboBoxItem Content="Nam"/>
+                        <ComboBoxItem Content="Nữ"/>
+                        <ComboBoxItem Content="Khác"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Ngày sinh" Style="{StaticResource FieldLabel}"/>
+                    <DatePicker x:Name="BirthBox" Height="38" FontSize="14" VerticalContentAlignment="Center"/>
+
+                    <TextBlock Text="Số điện thoại" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="PhoneBox" Style="{StaticResource PillTextBox}" MaxLength="20"
+                             helpers:TextBoxHelper.Hint="Số điện thoại"/>
+
+                    <TextBlock Text="Ngày sinh và số điện thoại chỉ bạn bè của bạn xem được."
+                               FontSize="12" Margin="4,10,0,0" TextWrapping="Wrap"
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
+
+                    <Button Content="Đổi mật khẩu" Style="{StaticResource SoftPillButton}" Padding="18,8"
+                            HorizontalAlignment="Left" Margin="0,18,0,8" Click="ChangePassword_Click"/>
+                </StackPanel>
+                <!-- ===== Bai viet ===== -->
+                <StackPanel x:Name="PostsSection" Margin="0,24,0,0">
+                    <TextBlock Text="Bài viết" FontSize="18" FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+
+                    <!-- Soan bai (chi tren trang cua chinh minh) -->
+                    <Border x:Name="Composer" Margin="0,10,0,0" Padding="14" CornerRadius="12"
+                            Background="{StaticResource ReceivedBubbleBrush}" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBox x:Name="PostBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" MaxHeight="170"
+                                     MaxLength="2000" FontSize="14" BorderThickness="0" Background="Transparent"
+                                     VerticalScrollBarVisibility="Auto"
+                                     ToolTip="Bạn đang nghĩ gì?"/>
+                            <TextBlock Text="Bạn đang nghĩ gì? (tối đa 2000 ký tự)" FontSize="11" Margin="0,2,0,0"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+
+                            <Grid x:Name="PostImagePanel" Margin="0,10,0,0" Visibility="Collapsed">
+                                <Border HorizontalAlignment="Left" CornerRadius="10" ClipToBounds="True">
+                                    <Image x:Name="PostImagePreview" MaxHeight="180" MaxWidth="320" Stretch="Uniform"/>
+                                </Border>
+                                <Button Content="&#xE711;" FontFamily="{StaticResource IconFont}" Width="28" Height="28"
+                                        HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6" ToolTip="Bỏ ảnh"
+                                        Style="{StaticResource CallRoundButton}" Background="#AA000000"
+                                        FontSize="12" Click="RemovePostImage_Click"/>
+                            </Grid>
+
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Content="Thêm ảnh" Style="{StaticResource SoftPillButton}" Padding="14,7"
+                                        Click="AttachPostImage_Click"/>
+                                <ComboBox x:Name="VisibilityBox" Grid.Column="1" Margin="8,0,0,0" Height="32" Width="120"
+                                          SelectedIndex="0" VerticalContentAlignment="Center">
+                                    <ComboBoxItem Content="Công khai"/>
+                                    <ComboBoxItem Content="Chỉ bạn bè"/>
+                                </ComboBox>
+                                <Button x:Name="PublishButton" Grid.Column="3" Content="Đăng" Style="{StaticResource PrimaryPillButton}"
+                                        Padding="22,7" Click="PublishPost_Click"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl x:Name="PostList" Margin="0,12,0,0" ItemTemplate="{StaticResource PostTemplate}"/>
+                    <TextBlock x:Name="NoPostsText" Text="Chưa có bài viết nào." FontSize="13" Margin="4,4,0,0"
+                               Foreground="{StaticResource TextSecondaryBrush}" Visibility="Collapsed"/>
+                    <Button x:Name="MoreButton" Content="Xem thêm bài cũ" Style="{StaticResource SoftPillButton}"
+                            Padding="18,8" HorizontalAlignment="Center" Margin="0,4,0,10" Visibility="Collapsed"
+                            Click="MorePosts_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ===== Chan trang ===== -->
+        <StackPanel Grid.Row="2" Margin="0,10,0,0">
+            <TextBlock x:Name="StatusText" FontSize="13" Margin="4,0,0,8" TextWrapping="Wrap" MinHeight="18"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="SaveButton" Content="Lưu thay đổi" Style="{StaticResource PrimaryPillButton}"
+                        Padding="20,8" Margin="0,0,8,0" Visibility="Collapsed" Click="Save_Click"/>
+                <Button Content="Đóng" Style="{StaticResource SoftPillButton}" Padding="22,8" IsCancel="True"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

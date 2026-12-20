@@ -1,0 +1,9 @@
+<UserControl x:Class="ChatSystem.Client.Controls.ReactionsBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Orientation="Horizontal">
+        <Button Content="Like" Margin="2" Padding="8,4" />
+        <Button Content="Heart" Margin="2" Padding="8,4" />
+        <Button Content="Laugh" Margin="2" Padding="8,4" />
+    </StackPanel>
+</UserControl>

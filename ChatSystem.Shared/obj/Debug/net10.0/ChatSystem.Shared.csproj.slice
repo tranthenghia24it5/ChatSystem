@@ -1,0 +1,120 @@
+[project]
+project=ChatSystem.Shared.csproj
+language=C#
+lastDtbSucceeded
+
+[sliceDimensions]
+TargetFramework=net10.0
+
+[properties]
+AssemblyName=ChatSystem.Shared
+BaseIntermediateOutputPath=obj/
+BaseOutputPath=bin/
+DebugSymbols=true
+EnableHotReloadInRuntimeConfigDevFile=true
+HotReloadBrowserToolsEnabled=false
+IntermediateOutputPath=obj/Debug/net10.0/
+MaxSupportedLangVersion=14.0
+Optimize=false
+OutputType=Library
+ProjectAssetsFile=<PATH>obj/project.assets.json
+RootNamespace=ChatSystem.Shared
+TargetFramework=net10.0
+TargetFrameworkIdentifier=.NETCoreApp
+TargetFrameworkVersion=v10.0
+TargetPath=<PATH>bin/Debug/net10.0/ChatSystem.Shared.dll
+TargetRefPath=<PATH>obj/Debug/net10.0/ref/ChatSystem.Shared.dll
+TemporaryDependencyNodeTargetIdentifier=net10.0
+
+[commandLineArguments]
+/noconfig
+/unsafe-
+/checked-
+/nowarn:1701,1702,1701,1702,8002
+/fullpaths
+/nostdlib+
+/errorreport:prompt
+/warn:10
+/define:TRACE;DEBUG;NET;NET10_0;NETCOREAPP;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER
+/highentropyva+
+/nullable:enable
+/features:"InterceptorsNamespaces=;Microsoft.Extensions.Validation.Generated"
+/debug+
+/debug:portable
+/filealign:512
+/optimize-
+/out:obj/Debug/net10.0/ChatSystem.Shared.dll
+/refout:obj/Debug/net10.0/refint/ChatSystem.Shared.dll
+/target:library
+/warnaserror-
+/utf8output
+/deterministic+
+/langversion:14.0
+/warnaserror+:NU1605,SYSLIB0011
+
+[sourceFiles]
+Dtos/
+ AdminDtos.cs
+ AuthDtos.cs
+ CallDtos.cs
+ ChatDtos.cs
+ ChatTextDto.cs
+ ErrorDto.cs
+ FileChunkDto.cs
+ FileDtos.cs
+ FriendDtos.cs
+ GroupDtos.cs
+ LoginRequest.cs
+ PostDtos.cs
+ ProfileDtos.cs
+ TranslateDto.cs
+Helpers/PasswordHasher.cs
+Models/
+ Group.cs
+ Message.cs
+ User.cs
+obj/Debug/net10.0/
+ .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+ ChatSystem.Shared.AssemblyInfo.cs
+ ChatSystem.Shared.GlobalUsings.g.cs
+Protocol/
+ CommandCodes.cs
+ Packet.cs
+ PacketHelper.cs
+Class1.cs
+
+[frameworkPacks]
+Microsoft.NETCore.App.Ref
+
+[frameworkAnalyzerReferences]
+interceptorsNamespaces=Microsoft.Extensions.Validation.Generated
+frameworkPacks=Microsoft.NETCore.App.Ref
+Microsoft.NETCore.App.Ref/Microsoft.Interop.ComInterfaceGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.JavaScript.JSImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.LibraryImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.Json.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
+
+[metadataReferences]
+<NUGET>/
+ bcrypt.net-next/4.0.3/lib/net6.0/BCrypt.Net-Next.dll
+ newtonsoft.json/13.0.4/lib/net6.0/Newtonsoft.Json.dll
+
+[analyzerReferences]
+<NETSDK>/Sdks/Microsoft.NET.Sdk/analyzers/
+ Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll
+ Microsoft.CodeAnalysis.NetAnalyzers.dll
+
+[sdkAnalyzerConfigPolicy]
+Microsoft.NET.Sdk/analyzers
+
+[analyzerConfigFiles]
+obj/Debug/net10.0/ChatSystem.Shared.GeneratedMSBuildEditorConfig.editorconfig
+
+[projectReferences]
+
+[capabilities]
+NativeAOT
+Pack
+SupportsHotReload

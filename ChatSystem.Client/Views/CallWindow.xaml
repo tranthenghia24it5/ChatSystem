@@ -1,0 +1,225 @@
+﻿<Window x:Class="ChatSystem.Client.Views.CallWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:ChatSystem.Client.Controls"
+        Title="Cuộc gọi" Width="860" Height="640" MinWidth="600" MinHeight="480"
+        WindowStartupLocation="CenterScreen" Background="#FF18191A" FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style x:Key="CallCaption" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#FFB0B3B8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,7,0,0"/>
+        </Style>
+
+        <!-- Nut bat / tat: bat = xam dam, icon trang; tat = trang, icon den + gach cheo -->
+        <Style x:Key="ToggleCallButton" TargetType="Button" BasedOn="{StaticResource CallRoundButton}">
+            <Setter Property="Background" Value="#FF3A3B3C"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- 1 o hinh cua 1 nguoi trong cuoc goi -->
+        <DataTemplate x:Key="ParticipantTile">
+            <Border Margin="4" Background="#FF242526" CornerRadius="12">
+                <Grid>
+                    <!-- Chua co hinh: avatar -->
+                    <controls:AvatarView DataContext="{Binding User}" Size="96" ShowOnlineDot="False"
+                                         HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <controls:AvatarView.Style>
+                            <Style TargetType="controls:AvatarView">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.HasVideo, RelativeSource={RelativeSource AncestorType=Border}}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </controls:AvatarView.Style>
+                    </controls:AvatarView>
+
+                    <Image Source="{Binding Frame}" Stretch="Uniform" Margin="2"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           Visibility="{Binding HasVideo, Converter={StaticResource BoolToVis}}"/>
+
+                    <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10" Padding="9,3"
+                            CornerRadius="8" Background="#AA000000">
+                        <TextBlock Text="{Binding Name}" Foreground="White" FontSize="13" FontWeight="SemiBold"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ============ KHUNG HINH ============ -->
+        <Border Margin="16,16,16,0" Background="#FF1E1F20" CornerRadius="14">
+            <Grid>
+                <!-- Chua co ai trong cuoc goi (dang goi / dang ket noi): avatar + ten + trang thai -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasParticipants}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <controls:AvatarView DataContext="{Binding PeerUser}" Size="128" ShowOnlineDot="False"
+                                         HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding PeerName}" Margin="0,18,0,0" FontSize="26" FontWeight="SemiBold"
+                               Foreground="White" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding StatusText}" Margin="0,6,0,0" FontSize="15" Foreground="#FFB0B3B8"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Luoi o hinh cua nhung nguoi dang trong cuoc goi -->
+                <ItemsControl ItemsSource="{Binding Participants}" ItemTemplate="{StaticResource ParticipantTile}"
+                              Margin="6" Visibility="{Binding HasParticipants, Converter={StaticResource BoolToVis}}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="{Binding DataContext.GridColumns, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+                <!-- Ten nhom / nguoi + so nguoi -->
+                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14,12" Padding="12,5"
+                        CornerRadius="12" Background="#AA000000"
+                        Visibility="{Binding HasParticipants, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding HeaderText}" FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+                </Border>
+
+                <!-- Dong ho cuoc goi -->
+                <Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,12,0,0" Padding="12,5"
+                        CornerRadius="12" Background="#AA000000"
+                        Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding DurationText}" FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+                </Border>
+
+                <!-- Hinh cua minh (guong) -->
+                <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="16" Width="176" Height="132"
+                        CornerRadius="10" Background="Black" BorderBrush="#66FFFFFF" BorderThickness="1"
+                        Visibility="{Binding HasLocalVideo, Converter={StaticResource BoolToVis}}">
+                    <Image Source="{Binding LocalFrame}" Stretch="UniformToFill" Margin="1"
+                           RenderTransformOrigin="0.5,0.5">
+                        <Image.RenderTransform>
+                            <ScaleTransform ScaleX="-1"/>
+                        </Image.RenderTransform>
+                    </Image>
+                </Border>
+
+                <!-- Canh bao thiet bi (khong co micro / camera...) -->
+                <Border HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Margin="16,0,210,16" Padding="12,8"
+                        CornerRadius="8" Background="#CC7A2E0E"
+                        Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding WarningText}" Foreground="White" FontSize="12" TextWrapping="Wrap"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ============ DIEU KHIEN ============ -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,22">
+            <!-- Micro -->
+            <StackPanel Margin="16,0">
+                <Button Command="{Binding ToggleMicCommand}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource ToggleCallButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsMicOn}" Value="False">
+                                    <Setter Property="Background" Value="#FFE4E6EB"/>
+                                    <Setter Property="Foreground" Value="#FF050505"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <Grid>
+                        <TextBlock Text="&#xE720;" FontFamily="{StaticResource IconFont}" FontSize="22"
+                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                        <Rectangle Width="3" Height="34" RadiusX="1.5" RadiusY="1.5" RenderTransformOrigin="0.5,0.5"
+                                   Fill="#FFE41E3F">
+                            <Rectangle.RenderTransform>
+                                <RotateTransform Angle="45"/>
+                            </Rectangle.RenderTransform>
+                            <Rectangle.Style>
+                                <Style TargetType="Rectangle">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsMicOn}" Value="False">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Rectangle.Style>
+                        </Rectangle>
+                    </Grid>
+                </Button>
+                <TextBlock Text="{Binding MicLabel}" Style="{StaticResource CallCaption}"/>
+            </StackPanel>
+
+            <!-- Camera -->
+            <StackPanel Margin="16,0">
+                <Button Command="{Binding ToggleCameraCommand}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource ToggleCallButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsCameraOn}" Value="False">
+                                    <Setter Property="Background" Value="#FFE4E6EB"/>
+                                    <Setter Property="Foreground" Value="#FF050505"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <Grid>
+                        <TextBlock Text="&#xE714;" FontFamily="{StaticResource IconFont}" FontSize="22"
+                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                        <Rectangle Width="3" Height="34" RadiusX="1.5" RadiusY="1.5" RenderTransformOrigin="0.5,0.5"
+                                   Fill="#FFE41E3F">
+                            <Rectangle.RenderTransform>
+                                <RotateTransform Angle="45"/>
+                            </Rectangle.RenderTransform>
+                            <Rectangle.Style>
+                                <Style TargetType="Rectangle">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsCameraOn}" Value="False">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Rectangle.Style>
+                        </Rectangle>
+                    </Grid>
+                </Button>
+                <TextBlock Text="{Binding CameraLabel}" Style="{StaticResource CallCaption}"/>
+            </StackPanel>
+
+            <!-- Chon camera (chi hien khi may co tu 2 camera tro len) -->
+            <StackPanel Margin="16,0" Visibility="{Binding HasMultipleCameras, Converter={StaticResource BoolToVis}}">
+                <Button Style="{StaticResource ToggleCallButton}" Click="CameraMenu_Click" ToolTip="Chọn camera">
+                    <TextBlock Text="&#xE713;" FontFamily="{StaticResource IconFont}" FontSize="22" Foreground="White"/>
+                </Button>
+                <TextBlock Text="Chọn camera" Style="{StaticResource CallCaption}"/>
+            </StackPanel>
+
+            <!-- Ket thuc -->
+            <StackPanel Margin="16,0">
+                <Button Style="{StaticResource CallRoundButton}" Background="#FFE41E3F"
+                        Command="{Binding HangUpCommand}">
+                    <TextBlock Text="&#xE717;" FontFamily="{StaticResource IconFont}" FontSize="22" Foreground="White"
+                               RenderTransformOrigin="0.5,0.5">
+                        <TextBlock.RenderTransform>
+                            <RotateTransform Angle="135"/>
+                        </TextBlock.RenderTransform>
+                    </TextBlock>
+                </Button>
+                <TextBlock Text="Kết thúc" Style="{StaticResource CallCaption}"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

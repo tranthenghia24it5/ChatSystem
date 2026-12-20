@@ -1,0 +1,13 @@
+D:\ChatSystem\ChatSystem.Shared\obj\Debug\net10.0\ChatSystem.Shared.GeneratedMSBuildEditorConfig.editorconfig
+D:\ChatSystem\ChatSystem.Shared\obj\Debug\net10.0\ChatSystem.Shared.AssemblyInfoInputs.cache
+D:\ChatSystem\ChatSystem.Shared\obj\Debug\net10.0\ChatSystem.Shared.AssemblyInfo.cs
+D:\ChatSystem\ChatSystem.Shared\obj\Debug\net10.0\ChatSystem.Shared.csproj.CoreCompileInputs.cache
+D:\ChatSystem\ChatSystem.Shared\bin\Debug\net10.0\ChatSystem.Shared.deps.json
+D:\ChatSystem\ChatSystem.Shared\bin\Debug\net10.0\ChatSystem.Shared.dll
+D:\ChatSystem\ChatSystem.Shared\bin\Debug\net10.0\ChatSystem.Shared.pdb
+D:\ChatSystem\ChatSystem.Shared\obj\Debug\net10.0\ChatSystem.Shared.csproj.AssemblyReference.cache
+D:\ChatSystem\ChatSystem.Shared\obj\Debug\net10.0\ChatSystem.Shared.dll
+D:\ChatSystem\ChatSystem.Shared\obj\Debug\net10.0\refint\ChatSystem.Shared.dll
+D:\ChatSystem\ChatSystem.Shared\obj\Debug\net10.0\ChatSystem.Shared.pdb
+D:\ChatSystem\ChatSystem.Shared\obj\Debug\net10.0\ref\ChatSystem.Shared.dll
+D:\ChatSystem\ChatSystem.Shared\obj\Debug\net10.0\ChatSyst.9F74CE17.Up2Date
